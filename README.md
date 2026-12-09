@@ -41,6 +41,9 @@ checked on the held-out second half plus eight fresh 3-hour slices: majority
 of windows positive, held-out pooled PnL positive and ahead of the previous
 sprint's bot on identical slices, and net PnL still positive at 2x fees.
 Dev-window (24h) result: +1.93 SOL, max drawdown 2.8%, 54 round-trip coins.
+The event-study and sweep harness behind these numbers lives in the
+earlier pumpfun-free-entry work directory from the previous sprint; this
+repo ships only the bot itself plus its grading notes.
 
 ## Guardrails by construction
 
@@ -61,6 +64,7 @@ produce byte-identical action logs.
 - `main.ts` — entrypoint run by the grader (`node /bot/main.ts`).
 - `strategy.ts` — the strategy and its tuned parameters.
 - `vendor/makefun-bot.ts` — the kit's TypeScript SDK (vendored, unchanged).
+- `grade.md` — the build's grading notes and validation numbers.
 
 ## Licence
 

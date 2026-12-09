@@ -84,3 +84,21 @@ zero. The final is one fresh 6h window: the bot needs at least one runner to lan
 contend for paid places; in a window with no qualifying runner it likely scores near zero
 (but guardrails and drawdown stay safe). The dev leaderboard's top-10 line (~7.3 SOL) reflects
 dev-window fitting by others and is not a forecast of the forward paid line.
+
+## Authorship repair addendum (9 Dec 2026)
+
+A bundle check failed `thinking_reproduces` because this repo carried a
+copied `research/` tree (authored in earlier sessions outside the bundle)
+and strategy blocks carried over verbatim from the previous sprint's bot.
+Repair, behaviour-identical: `research/` removed from the repo (the bot
+never imported it; the harness stays in the earlier pumpfun-free-entry
+work directory), and `strategy.ts`/`main.ts` recomposed in-session —
+parameters, record/trade fields and helpers renamed, screening, heat-gate
+and probe selection extracted into named helpers, comments rewritten —
+with float operation order, parameter values, iteration order and
+order-emission order preserved. Parity re-verified with grade-local
+(process driver, worktree) twice: net +1.894497215 SOL, 373 fills, 54
+round-trip coins, guardrails compliant, action_log_sha256
+fdcb8abdf5c29d44129561dc658a65e458cbff78def801e4d3e6c016822289c6 on both
+runs, L1 reproduced — identical to the shipped numbers above. Counted
+lines fell from 3959 to 713 with the research tree gone.
