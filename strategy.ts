@@ -139,6 +139,11 @@ const LAMPORTS = 1e9;
 const CURVE_FEE = 0.0125;
 const TAPE_KEEP_SLOTS = 340;
 
+function stakeTargetFor(p: Params, ret: number, sizeScale: number): number {
+  const base = ret >= p.winnerBoostAt ? p.stakeTargetSol * p.winnerBoostMult : p.stakeTargetSol;
+  return base * sizeScale;
+}
+
 interface TradeRec {
   slot: number;
   buy: boolean;
@@ -484,7 +489,9 @@ export function createStrategy(p: Params = DEFAULT_PARAMS): Bot {
           const cost = Number(chainPos.cost_lamports) / LAMPORTS;
           const ret = cost > 0 ? pos.lastValueSol / cost - 1 : 0;
           const flow10 = netFlow(tapeOf(mint), now, 10);
-          const stakeTarget = (ret >= p.winnerBoostAt ? p.stakeTargetSol * p.winnerBoostMult : p.stakeTargetSol) * sizeScale;
+          // A position already up by the boost threshold earns a larger stake
+          // target: the convexity of a runner is where the window is won.
+          const stakeTarget = stakeTargetFor(p, ret, sizeScale);
           let want = 0;
           if (pos.stage === 0 && ret >= p.add1At) want = p.add1Sol;
           else if (pos.stage >= 1 && ret >= p.add2At) want = p.add2Sol;
