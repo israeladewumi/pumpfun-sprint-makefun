@@ -1,0 +1,50 @@
+base           tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+scoreMode6     tune -0.382 held 0.033 full -0.750 W=[-0.34,-0.42,-0.29,0.35]
+scoreMode8     tune -0.372 held 0.159 full -0.477 W=[-0.34,-0.40,-0.28,0.60]
+scoreMode10    tune -0.279 held 0.518 full 0.143 W=[-0.33,-0.22,0.44,0.60]
+earlyNet0.5    tune 0.138 held 0.289 full 0.925 W=[0.02,0.25,-0.06,0.64]
+earlyNet0.15   tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+earlyHolders7  tune 0.099 held 0.290 full 0.841 W=[-0.06,0.25,-0.06,0.64]
+earlyHolders3  tune 0.139 held 0.318 full 0.983 W=[0.03,0.25,-0.06,0.69]
+earlyMaxAge90  tune 0.139 held 0.325 full 0.996 W=[0.03,0.25,-0.06,0.71]
+earlyMaxAge25  tune 0.139 held 0.227 full 0.803 W=[0.03,0.25,-0.06,0.51]
+earlyMaxRq15   tune -0.040 held 0.325 full 0.691 W=[0.03,-0.11,-0.06,0.71]
+earlyBuyers5   tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+init0.15       tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+init0.06       tune 0.133 held 0.324 full 0.984 W=[0.02,0.24,-0.06,0.70]
+stake3         tune -0.046 held 0.352 full 0.713 W=[0.03,-0.12,-0.07,0.78]
+stake1.2       tune 0.123 held 0.228 full 0.763 W=[0.03,0.22,-0.06,0.52]
+accFlow0.1     tune 0.168 held 0.080 full 0.515 W=[0.04,0.30,-0.07,0.23]
+accRet0        tune 0.028 held -0.024 full 0.157 W=[0.01,0.05,-0.11,0.06]
+add1At0.08     tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+add2At0.2      tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+trail0.09      tune 0.151 held 0.325 full 1.022 W=[0.05,0.25,-0.06,0.71]
+trail0.16      tune 0.127 held 0.325 full 0.975 W=[0.00,0.25,-0.06,0.71]
+trailArm0.06   tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+tp0.5/0.4      tune 0.008 held 0.700 full 1.551 W=[0.02,-0.00,-0.06,1.46]
+tp0.2/0.2      tune 0.005 held 0.329 full 0.764 W=[0.03,-0.02,-0.06,0.72]
+stop0.09       tune 0.148 held 0.084 full 0.506 W=[0.03,0.27,-0.08,0.24]
+stop0.16       tune 0.139 held 0.323 full 0.994 W=[0.03,0.25,-0.06,0.71]
+ts300          tune 0.133 held 0.223 full 0.774 W=[0.03,0.24,-0.11,0.55]
+ts600          tune -0.038 held 0.213 full 0.421 W=[0.03,-0.10,-0.20,0.62]
+fade0.4        tune 0.163 held -0.073 full 0.200 W=[0.03,0.30,-0.13,-0.02]
+fade1.5        tune -0.158 held 0.280 full 0.299 W=[-0.31,-0.00,-0.15,0.71]
+maxMain7       tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+maxEntries3    tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+cooldown80     tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+slip150        tune 0.160 held 0.268 full 0.935 W=[0.07,0.25,-0.09,0.63]
+slip800        tune 0.003 held 0.018 full 0.261 W=[-0.00,0.01,-0.67,0.71]
+heat0          tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+heat0.2        tune 0.139 held 0.325 full 0.998 W=[0.03,0.25,-0.06,0.71]
+pbOn           tune -1.234 held -1.002 full -2.883 W=[-0.91,-1.56,-1.26,-0.74]
+mainOn         tune -1.800 held -1.332 full -2.920 W=[-2.22,-1.38,-1.91,-0.76]
+mainOnPbOn     tune -1.922 held -1.567 full -2.843 W=[-2.23,-1.62,-1.78,-1.36]
+--- top by tune+held ---
+tp0.5/0.4 tune 0.008 held 0.700 full 1.551
+trail0.09 tune 0.151 held 0.325 full 1.022
+base tune 0.139 held 0.325 full 0.998
+earlyNet0.15 tune 0.139 held 0.325 full 0.998
+earlyBuyers5 tune 0.139 held 0.325 full 0.998
+init0.15 tune 0.139 held 0.325 full 0.998
+add1At0.08 tune 0.139 held 0.325 full 0.998
+add2At0.2 tune 0.139 held 0.325 full 0.998

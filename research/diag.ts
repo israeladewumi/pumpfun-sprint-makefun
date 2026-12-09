@@ -1,0 +1,22 @@
+// Diagnostic: run a strategy on FULL24 + windows, print per-trip detail.
+import { loadDataset, makeHello, phaseSeed, simulate } from './sim.ts';
+import { makeWindows } from './walk.ts';
+const KIT = '/home/hatch/workspace/makefun/kit-sprint-v2/kit/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e-kit';
+const modPath = process.argv[2]!;
+const overrides = process.argv[3] ? JSON.parse(process.argv[3]) : {};
+const mod = await import(modPath);
+const params = { ...mod.DEFAULT_PARAMS, ...overrides };
+const ds = loadDataset(KIT);
+const hello = makeHello(phaseSeed('pilot-pumpfun-replay', 'dev', ds.sha256));
+const wins = makeWindows(ds);
+const which = process.argv[4] ?? 'FULL';
+const target = which === 'FULL' ? ds : wins[Number(which.slice(1)) - 1]!.ds;
+const r = simulate(target, hello, mod.createStrategy(params), { failKey: 11n });
+console.log(`net ${(Number(r.netPnl) / 1e9).toFixed(3)} fills ${r.fills} mints ${r.mints} dd ${r.maxDrawdown.toFixed(3)} trips ${r.trips.length} rej ${JSON.stringify(r.rejectReasons)}`);
+const trips = [...r.trips].sort((a, b) => Number(a.pnl - b.pnl));
+console.log('--- worst 12 ---');
+for (const t of trips.slice(0, 12)) console.log(`${t.mint.slice(0, 8)} pnl ${(Number(t.pnl) / 1e9).toFixed(3)} bought ${(Number(t.bought) / 1e9).toFixed(2)} maxBuy ${(Number(t.maxBuy) / 1e9).toFixed(2)} hold ${t.close - t.open} slots`);
+console.log('--- best 12 ---');
+for (const t of trips.slice(-12)) console.log(`${t.mint.slice(0, 8)} pnl ${(Number(t.pnl) / 1e9).toFixed(3)} bought ${(Number(t.bought) / 1e9).toFixed(2)} maxBuy ${(Number(t.maxBuy) / 1e9).toFixed(2)} hold ${t.close - t.open} slots`);
+const wins_n = r.trips.filter(t => t.pnl > 0n).length;
+console.log(`win trips ${wins_n}/${r.trips.length}`);
